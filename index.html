@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9월 트레이딩 대회 우승 로드맵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .overview-item {
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .overview-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .overview-item .value {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef) !important;
+            color: #333 !important;
+            font-weight: bold;
+        }
+        
+        .day-20 {
+            background: linear-gradient(135deg, #ffd89b, #19547b) !important;
+            color: white !important;
+            font-weight: bold;
+        }
+        
+        .checkbox-cell {
+            width: 60px;
+        }
+        
+        .checkbox {
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+        
+        .input-cell {
+            width: 120px;
+        }
+        
+        .result-input {
+            width: 100px;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .result-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .profit-positive {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .profit-negative {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .completed-row {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .milestone {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .export-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .export-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .import-section {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>🏆 9월 트레이딩 대회 우승 로드맵</h1>
+            <div class="subtitle">수익률 1,200% 달성으로 $35,000 상금 획득하기</div>
+        </div>
+
+        <!-- 데이터 저장/복원 버튼 -->
+        <div class="card">
+            <h3 style="text-align: center; margin-bottom: 20px;">💾 데이터 관리</h3>
+            <div class="import-section">
+                <button class="export-button" onclick="exportData()">📥 데이터 내보내기</button>
+                <button class="export-button" onclick="document.getElementById('importFile').click()">📤 데이터 가져오기</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                <button class="export-button" onclick="clearAllData()">🗑️ 초기화</button>
+            </div>
+        </div>
+
+        <!-- 대회 개요 -->
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">📊 대회 개요</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <h3>시작 금액</h3>
+                    <div class="value">$3,700</div>
+                </div>
+                <div class="overview-item">
+                    <h3>목표 금액</h3>
+                    <div class="value">$48,100</div>
+                </div>
+                <div class="overview-item">
+                    <h3>목표 수익률</h3>
+                    <div class="value">1,200%</div>
+                </div>
+                <div class="overview-item">
+                    <h3>거래 기간</h3>
+                    <div class="value">20일</div>
+                </div>
+                <div class="overview-item">
+                    <h3>일일 목표</h3>
+                    <div class="value">13.68%</div>
+                </div>
+                <div class="overview-item">
+                    <h3>목표 상금</h3>
+                    <div class="value">$35,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 진행률 표시 -->
+        <div class="card">
+            <h3>🎯 전체 진행률</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="progressText" style="text-align: center; font-weight: bold; margin-top: 10px;">
+                0/20일 완료 (0%)
+            </div>
+        </div>
+
+        <!-- 전체 20일 목표 표 -->
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">📈 전체 20일 일별 목표 & 실적 기록</h2>
+            <div class="table-container">
+                <table id="targetTable">
+                    <thead>
+                        <tr>
+                            <th>✅</th>
+                            <th>주차</th>
+                            <th>일차</th>
+                            <th>목표 시작금액</th>
+                            <th>목표 종료금액</th>
+                            <th>목표 수익</th>
+                            <th>실제 시작금액</th>
+                            <th>실제 종료금액</th>
+                            <th>실제 수익</th>
+                            <th>달성률</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- JavaScript로 동적 생성 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 실시간 통계 -->
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">📊 실시간 통계</h2>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item">
+                    <div class="stat-value" id="completedDays">0</div>
+                    <div class="stat-label">완료된 거래일</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="currentAmount">$3,700</div>
+                    <div class="stat-label">현재 계좌 금액</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalProfit">$0</div>
+                    <div class="stat-label">누적 수익</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="currentReturn">0%</div>
+                    <div class="stat-label">현재 수익률</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgDaily">0%</div>
+                    <div class="stat-label">평균 일일 수익률</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="remainingDays">20</div>
+                    <div class="stat-label">남은 거래일</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 핵심 마일스톤 -->
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">🎯 핵심 마일스톤</h2>
+            <div class="milestone">
+                <strong>10일차:</strong> $13,341 (261% 수익률)
+            </div>
+            <div class="milestone">
+                <strong>15일차:</strong> $25,331 (585% 수익률)
+            </div>
+            <div class="milestone">
+                <strong>🏆 20일차 (최종 목표):</strong> $48,100 (1,200% 수익률)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 새로운 목표 데이터 (시작금액 $3,700 기준)
+        const targetData = [
+            // 1주차
+            {week: 1, day: 1, targetStart: 3700, targetEnd: 4206, targetProfit: 506},
+            {week: 1, day: 2, targetStart: 4206, targetEnd: 4782, targetProfit: 576},
+            {week: 1, day: 3, targetStart: 4782, targetEnd: 5436, targetProfit: 654},
+            {week: 1, day: 4, targetStart: 5436, targetEnd: 6180, targetProfit: 744},
+            {week: 1, day: 5, targetStart: 6180, targetEnd: 7026, targetProfit: 846},
+            // 2주차
+            {week: 2, day: 6, targetStart: 7026, targetEnd: 7987, targetProfit: 961},
+            {week: 2, day: 7, targetStart: 7987, targetEnd: 9080, targetProfit: 1093},
+            {week: 2, day: 8, targetStart: 9080, targetEnd: 10322, targetProfit: 1242},
+            {week: 2, day: 9, targetStart: 10322, targetEnd: 11735, targetProfit: 1412},
+            {week: 2, day: 10, targetStart: 11735, targetEnd: 13341, targetProfit: 1606},
+            // 3주차
+            {week: 3, day: 11, targetStart: 13341, targetEnd: 15166, targetProfit: 1825},
+            {week: 3, day: 12, targetStart: 15166, targetEnd: 17241, targetProfit: 2075},
+            {week: 3, day: 13, targetStart: 17241, targetEnd: 19600, targetProfit: 2359},
+            {week: 3, day: 14, targetStart: 19600, targetEnd: 22282, targetProfit: 2682},
+            {week: 3, day: 15, targetStart: 22282, targetEnd: 25331, targetProfit: 3049},
+            // 4주차
+            {week: 4, day: 16, targetStart: 25331, targetEnd: 28798, targetProfit: 3466},
+            {week: 4, day: 17, targetStart: 28798, targetEnd: 32738, targetProfit: 3941},
+            {week: 4, day: 18, targetStart: 32738, targetEnd: 37218, targetProfit: 4480},
+            {week: 4, day: 19, targetStart: 37218, targetEnd: 42310, targetProfit: 5093},
+            {week: 4, day: 20, targetStart: 42310, targetEnd: 48100, targetProfit: 5790}
+        ];
+
+        // 로컬 스토리지에서 데이터 로드
+        function loadData() {
+            const saved = localStorage.getItem('tradingData');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return {};
+        }
+
+        // 로컬 스토리지에 데이터 저장
+        function saveData(data) {
+            localStorage.setItem('tradingData', JSON.stringify(data));
+        }
+
+        // 데이터 내보내기
+        function exportData() {
+            const data = loadData();
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `trading_data_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        // 데이터 가져오기
+        function importData(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        saveData(data);
+                        location.reload();
+                    } catch (error) {
+                        alert('올바른 JSON 파일이 아닙니다.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // 모든 데이터 초기화
+        function clearAllData() {
+            if (confirm('모든 데이터를 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
+                localStorage.removeItem('tradingData');
+                location.reload();
+            }
+        }
+
+        // 테이블 생성
+        function createTable() {
+            const tbody = document.getElementById('tableBody');
+            const savedData = loadData();
+            
+            targetData.forEach((data, index) => {
+                const row = document.createElement('tr');
+                const saved = savedData[data.day] || {};
+                
+                const isCompleted = saved.completed || false;
+                const actualStart = saved.actualStart || '';
+                const actualEnd = saved.actualEnd || '';
+                const actualProfit = saved.actualProfit || '';
+                
+                if (isCompleted) {
+                    row.classList.add('completed-row');
+                }
+                
+                if (data.day === 20) {
+                    row.classList.add('day-20');
+                }
+                
+                // 달성률 계산
+                let achievementRate = '';
+                if (actualProfit && data.targetProfit) {
+                    const rate = ((actualProfit / data.targetProfit) * 100).toFixed(1);
+                    achievementRate = rate + '%';
+                    if (rate >= 100) {
+                        achievementRate = '<span class="profit-positive">' + achievementRate + '</span>';
+                    } else {
+                        achievementRate = '<span class="profit-negative">' + achievementRate + '</span>';
+                    }
+                }
+                
+                row.innerHTML = `
+                    <td class="checkbox-cell">
+                        <input type="checkbox" class="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleComplete(${data.day})">
+                    </td>
+                    <td>${data.week}주차</td>
+                    <td><strong>${data.day}일</strong></td>
+                    <td>$${data.targetStart.toLocaleString()}</td>
+                    <td>$${data.targetEnd.toLocaleString()}</td>
+                    <td class="profit-positive">+$${data.targetProfit.toLocaleString()}</td>
+                    <td class="input-cell">
+                        <input type="number" class="result-input" placeholder="실제" value="${actualStart}" 
+                               onchange="updateActual(${data.day}, 'actualStart', this.value)">
+                    </td>
+                    <td class="input-cell">
+                        <input type="number" class="result-input" placeholder="실제" value="${actualEnd}" 
+                               onchange="updateActual(${data.day}, 'actualEnd', this.value)">
+                    </td>
+                    <td class="input-cell">
+                        <input type="number" class="result-input" placeholder="실제 수익" value="${actualProfit}" 
+                               onchange="updateActual(${data.day}, 'actualProfit', this.value)">
+                    </td>
+                    <td>${achievementRate}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // 완료 상태 토글
+        function toggleComplete(day) {
+            const savedData = loadData();
+            if (!savedData[day]) savedData[day] = {};
+            savedData[day].completed = !savedData[day].completed;
+            saveData(savedData);
+            updateStats();
+            location.reload(); // 페이지 새로고침으로 스타일 업데이트
+        }
+
+        // 실제 결과 업데이트
+        function updateActual(day, field, value) {
+            const savedData = loadData();
+            if (!savedData[day]) savedData[day] = {};
+            savedData[day][field] = parseFloat(value) || '';
+            saveData(savedData);
+            updateStats();
+            updateAchievementRate(day);
+        }
+
+        // 달성률 업데이트
+        function updateAchievementRate(day) {
+            const savedData = loadData();
+            const saved = savedData[day] || {};
+            const targetData_item = targetData.find(d => d.day === day);
+            
+            if (saved.actualProfit && targetData_item.targetProfit) {
+                const rate = ((saved.actualProfit / targetData_item.targetProfit) * 100).toFixed(1);
+                const cell = document.querySelector(`tr:nth-child(${day}) td:last-child`);
+                if (rate >= 100) {
+                    cell.innerHTML = '<span class="profit-positive">' + rate + '%</span>';
+                } else {
+                    cell.innerHTML = '<span class="profit-negative">' + rate + '%</span>';
+                }
+            }
+        }
+
+        // 통계 업데이트
+        function updateStats() {
+            const savedData = loadData();
+            let completedDays = 0;
+            let totalProfit = 0;
+            let currentAmount = 3700; // 변경된 시작금액
+            let totalDailyReturns = 0;
+            let validDays = 0;
+
+            for (let day = 1; day <= 20; day++) {
+                const saved = savedData[day] || {};
+                if (saved.completed) {
+                    completedDays++;
+                }
+                
+                if (saved.actualProfit) {
+                    totalProfit += parseFloat(saved.actualProfit);
+                }
+                
+                if (saved.actualEnd) {
+                    currentAmount = parseFloat(saved.actualEnd);
+                }
+                
+                if (saved.actualStart && saved.actualEnd) {
+                    const dailyReturn = ((saved.actualEnd - saved.actualStart) / saved.actualStart) * 100;
+                    totalDailyReturns += dailyReturn;
+                    validDays++;
+                }
+            }
+
+            const currentReturn = ((currentAmount - 3700) / 3700) * 100; // 변경된 시작금액 기준
+            const avgDaily = validDays > 0 ? (totalDailyReturns / validDays) : 0;
+            const remainingDays = 20 - completedDays;
+            const progressPercent = (completedDays / 20) * 100;
+
+            // DOM 업데이트
+            document.getElementById('completedDays').textContent = completedDays;
+            document.getElementById('currentAmount').textContent = '$' + currentAmount.toLocaleString();
+            document.getElementById('totalProfit').textContent = '$' + totalProfit.toLocaleString();
+            document.getElementById('currentReturn').textContent = currentReturn.toFixed(1) + '%';
+            document.getElementById('avgDaily').textContent = avgDaily.toFixed(2) + '%';
+            document.getElementById('remainingDays').textContent = remainingDays;
+            
+            // 진행률 바 업데이트
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = 
+                `${completedDays}/20일 완료 (${progressPercent.toFixed(1)}%)`;
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            createTable();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
